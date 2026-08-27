@@ -136,11 +136,17 @@ export function windowDate(row: CampaignRow): string | null {
 }
 
 // bb ≠ bb-empresas (programas distintos) permanecem separados de propósito.
+// azul/tudoazul → azul_fidelidade (não "azul"): código canônico real em
+// programa_aliases/loyalty_programs.code (v2/db/seed-aliases.json), que trata
+// "azul" como mero alias, não como o código. Mapear para o short form aqui
+// divergia do canônico e duplicava a série sob duas chaves (bug confirmado
+// em predict_snapshots.series_key).
 const PROGRAM_ALIASES: Record<string, string> = {
-  "azul fidelidade": "azul",
+  azul: "azul_fidelidade",
+  "azul fidelidade": "azul_fidelidade",
+  tudoazul: "azul_fidelidade",
   "latam pass": "latampass",
   "latam-pass": "latampass",
-  tudoazul: "azul",
   "smiles gol": "smiles",
   "connect miles": "connectmiles",
   "life miles": "lifemiles",
@@ -426,7 +432,7 @@ export function formatWindow(startISO: string | null, endISO: string | null): st
 const PROGRAM_LABELS: Record<string, string> = {
   latampass: "Latam Pass",
   smiles: "Smiles",
-  azul: "Azul Fidelidade",
+  azul_fidelidade: "Azul Fidelidade",
   livelo: "Livelo",
   esfera: "Esfera",
   connectmiles: "ConnectMiles",

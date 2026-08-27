@@ -51,7 +51,7 @@ test("status · opportunity: série madura e regular com janela iminente", () =>
 test("status · monitoring: elegível porém confiança baixa", () => {
   const rows = seriesEndingAt("esfera", "azul", 5, "2026-06-20", 30);
   const vm = compose(rows);
-  const s = route(vm, "esfera→azul");
+  const s = route(vm, "esfera→azul_fidelidade");
   assert.ok(s);
   assert.equal(s.editorialEligible, true);
   assert.equal(s.productStatus, "monitoring");
